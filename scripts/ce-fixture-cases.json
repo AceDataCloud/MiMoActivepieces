@@ -1,0 +1,322 @@
+{
+  "logoSha256": "2b492e1891f9c1b0816e914705015ebf8ce450f5445630a57acf6a8abfba26c6",
+  "cases": [
+    {
+      "name": "complete_once",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Summarize: Our team shipped the update on Tuesday.",
+        "confirmed": true
+      },
+      "route": "/mimo/chat/completions",
+      "request": {
+        "model": "mimo-v2.6-pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Summarize: Our team shipped the update on Tuesday."
+          }
+        ],
+        "stream": false,
+        "max_completion_tokens": 2048,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "mimo-v2.6-pro",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "The update shipped on Tuesday.",
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 7
+          },
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": {
+        "answer": "The update shipped on Tuesday.",
+        "requestedModel": "mimo-v2.6-pro",
+        "reportedModel": "mimo-v2.6-pro",
+        "finishReason": "stop",
+        "promptTokens": 14,
+        "completionTokens": 7,
+        "traceId": "fixture-trace"
+      },
+      "error": null
+    },
+    {
+      "name": "flash_selected",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Summarize: Flash fixture.",
+        "model": "mimo-v2.6-flash",
+        "confirmed": true
+      },
+      "route": "/mimo/chat/completions",
+      "request": {
+        "model": "mimo-v2.6-flash",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Summarize: Flash fixture."
+          }
+        ],
+        "stream": false,
+        "max_completion_tokens": 2048,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "mimo-v2.6-flash",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "The update shipped on Tuesday.",
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": {
+            "prompt_tokens": 14,
+            "completion_tokens": 7
+          },
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": {
+        "answer": "The update shipped on Tuesday.",
+        "requestedModel": "mimo-v2.6-flash",
+        "reportedModel": "mimo-v2.6-flash",
+        "finishReason": "stop",
+        "promptTokens": 14,
+        "completionTokens": 7,
+        "traceId": "fixture-trace"
+      },
+      "error": null
+    },
+    {
+      "name": "length_limited",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Length fixture.",
+        "confirmed": true
+      },
+      "route": "/mimo/chat/completions",
+      "request": {
+        "model": "mimo-v2.6-pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Length fixture."
+          }
+        ],
+        "stream": false,
+        "max_completion_tokens": 2048,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "mimo-v2.6-pro",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "A partial answer.",
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "length"
+            }
+          ],
+          "usage": null,
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": {
+        "answer": "A partial answer.",
+        "requestedModel": "mimo-v2.6-pro",
+        "reportedModel": "mimo-v2.6-pro",
+        "finishReason": "length",
+        "promptTokens": null,
+        "completionTokens": null,
+        "traceId": "fixture-trace"
+      },
+      "error": null
+    },
+    {
+      "name": "unexpected_model",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Model mismatch fixture.",
+        "confirmed": true
+      },
+      "route": "/mimo/chat/completions",
+      "request": {
+        "model": "mimo-v2.6-pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Model mismatch fixture."
+          }
+        ],
+        "stream": false,
+        "max_completion_tokens": 2048,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "unexpected",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": "Unverified answer.",
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": null,
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": null,
+      "error": "unexpected model"
+    },
+    {
+      "name": "no_final_text",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Missing answer fixture.",
+        "confirmed": true
+      },
+      "route": "/mimo/chat/completions",
+      "request": {
+        "model": "mimo-v2.6-pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Missing answer fixture."
+          }
+        ],
+        "stream": false,
+        "max_completion_tokens": 2048,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "response": {
+        "status": 200,
+        "body": {
+          "model": "mimo-v2.6-pro",
+          "choices": [
+            {
+              "message": {
+                "role": "assistant",
+                "content": null,
+                "reasoning_content": "fixture reasoning"
+              },
+              "finish_reason": "stop"
+            }
+          ],
+          "usage": null,
+          "trace_id": "fixture-trace"
+        }
+      },
+      "expected": null,
+      "error": "usable final text completion"
+    },
+    {
+      "name": "rate_limited_once",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Rate limit fixture.",
+        "confirmed": true
+      },
+      "route": "/mimo/chat/completions",
+      "request": {
+        "model": "mimo-v2.6-pro",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Rate limit fixture."
+          }
+        ],
+        "stream": false,
+        "max_completion_tokens": 2048,
+        "thinking": {
+          "type": "disabled"
+        }
+      },
+      "response": {
+        "status": 429,
+        "body": {
+          "error": "fixture rate limit"
+        }
+      },
+      "expected": null,
+      "error": "HTTP 429"
+    },
+    {
+      "name": "requires_confirmation",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Unconfirmed fixture.",
+        "confirmed": false
+      },
+      "route": "/mimo/chat/completions",
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "Confirm the billable request"
+    },
+    {
+      "name": "reject_unknown_model",
+      "action": "complete_text",
+      "input": {
+        "prompt": "Unsupported model fixture.",
+        "model": "other-model",
+        "confirmed": true
+      },
+      "route": "/mimo/chat/completions",
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "Select MiMo 2.6"
+    },
+    {
+      "name": "reject_empty_prompt",
+      "action": "complete_text",
+      "input": {
+        "prompt": "   ",
+        "confirmed": true
+      },
+      "route": "/mimo/chat/completions",
+      "request": null,
+      "response": null,
+      "expected": null,
+      "error": "Enter a text prompt"
+    }
+  ]
+}
